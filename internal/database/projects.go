@@ -12,7 +12,7 @@ type Project struct {
 }
 
 func GetAllProjects() ([]Project, error) {
-	rows, err := DB.Query("SELECT id, name, tech_stack, deployed, description, github_url, url, year FROM projects")
+	rows, err := DB.Query("SELECT id, name, tech_stack, deployed, description, github_url, url, year FROM projects ORDER BY CAST(year AS INTEGER) DESC, id DESC")
 	if err != nil {
 		return nil, err
 	}
@@ -30,9 +30,10 @@ func GetAllProjects() ([]Project, error) {
 }
 
 func SearchProjects(query string) ([]Project, error) {
-	sql := `SELECT id, name, tech_stack, deployed, description, github_url, url 
+	sql := `SELECT id, name, tech_stack, deployed, description, github_url, url, year 
 	        FROM projects 
-	        WHERE name LIKE ? OR tech_stack LIKE ? OR description LIKE ?`
+	        WHERE name LIKE ? OR tech_stack LIKE ? OR description LIKE ?
+	        ORDER BY CAST(year AS INTEGER) DESC, id DESC`
 
 	rows, err := DB.Query(sql, "%"+query+"%", "%"+query+"%", "%"+query+"%")
 	if err != nil {
