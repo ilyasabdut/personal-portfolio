@@ -5,7 +5,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: registry.ilyasabdut.loseyourip.com/personal-portfolio:latest
+    image: private-registry.ilyasabdut.loseyourip.com/personal-portfolio:latest
     volumes:
       - ./sqlite:/app/sqlite
     ports:
